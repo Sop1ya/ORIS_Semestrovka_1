@@ -1,0 +1,640 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNO Wiki</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #101114;
+            color: #f5f5f5;
+            font-family: Arial, sans-serif;
+        }
+
+        .header {
+            height: 90px;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #151619;
+            border-bottom: 1px solid #393a3e;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-uno {
+            background: #e50920;
+            color: #fff;
+            font-size: 38px;
+            font-weight: 900;
+            font-style: italic;
+            padding: 7px 17px;
+            border: 3px solid #fff;
+            border-radius: 50%;
+            transform: rotate(-12deg);
+            text-shadow: 2px 2px #000;
+            box-shadow: 0 0 12px #e5092044;
+        }
+
+        .logo-wiki {
+            color: white;
+            font-size: 42px;
+            font-weight: 900;
+            font-style: italic;
+        }
+
+        .navigation {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .nav-link {
+            color: #e5e5e5;
+            text-decoration: none;
+            font-size: 17px;
+            padding: 15px 5px;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #ffca05;
+        }
+
+        .nav-link.active {
+            border-bottom: 4px solid #ffca05;
+        }
+
+        .login-link {
+            padding: 8px 16px;
+            border: 1px solid #ffca05;
+            border-radius: 10px;
+            color: #ffca05;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .login-link:hover,
+        .login-link:focus-visible {
+            background: #ffca05;
+            color: #151619;
+        }
+
+        .search {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 285px;
+            padding: 12px 17px;
+            border: 1px solid #45464b;
+            border-radius: 18px;
+            background: #111216;
+        }
+
+        .search span {
+            font-size: 25px;
+            color: #c9c9c9;
+        }
+
+        .search input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            font-size: 15px;
+        }
+
+        .hero {
+            min-height: 415px;
+            padding: 35px 65px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 85% 20%, #25272d 0%, transparent 45%),
+                linear-gradient(120deg, #17181c, #0d0e11);
+            border-bottom: 1px solid #393a3e;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 650px;
+            height: 650px;
+            right: -100px;
+            top: -420px;
+            border: 55px solid #d90d25;
+            border-radius: 50%;
+            opacity: 0.9;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: 50%;
+        }
+
+        .hero-content h1 {
+            font-size: 100px;
+            line-height: 1;
+            font-weight: 900;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span {
+            color: #ffca05;
+            -webkit-text-stroke: 2px white;
+            text-shadow: 5px 5px #000;
+        }
+
+        .hero-content h2 {
+            font-size: 29px;
+            line-height: 1.3;
+            margin-bottom: 17px;
+        }
+
+        .hero-content h2 span {
+            color: #ffca05;
+        }
+
+        .hero-content p {
+            color: #d1d1d1;
+            font-size: 19px;
+            line-height: 1.5;
+            max-width: 570px;
+            margin-bottom: 25px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            background: #ffc400;
+            color: #111;
+            padding: 17px 27px;
+            border-radius: 18px;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .hero-button:hover {
+            background: #ffda42;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px #ffc40044;
+        }
+
+        .hero-cards {
+            position: relative;
+            width: 48%;
+            height: 320px;
+            z-index: 2;
+        }
+
+        .rules-icon, .preview-card {
+            border-radius: 12px;
+        }
+
+        .uno-card {
+            border-radius: 17px;
+            position: absolute;
+            width: 145px;
+            height: 225px;
+            object-fit: contain;
+            filter: drop-shadow(0 8px 10px #0009);
+        }
+
+        .uno-card.red {
+            left: 0;
+            top: 65px;
+            transform: rotate(-15deg);
+        }
+
+        .uno-card.yellow {
+            left: 115px;
+            top: 20px;
+            transform: rotate(-7deg);
+        }
+
+        .uno-card.blue {
+            left: 230px;
+            top: 0;
+            transform: rotate(5deg);
+        }
+
+        .uno-card.green {
+            left: 345px;
+            top: 25px;
+            transform: rotate(12deg);
+        }
+
+        .uno-card.wild {
+            left: 440px;
+            top: 65px;
+            transform: rotate(20deg);
+        }
+
+            .rules-banner {
+                margin: 22px 25px;
+                min-height: 150px;
+                padding: 22px 30px;
+                display: flex;
+                align-items: center;
+                gap: 28px;
+                background: linear-gradient(120deg, #202125, #17181c);
+                border: 1px solid #393a40;
+                border-left: 8px solid #e50920;
+                border-radius: 18px;
+                box-shadow: 0 5px 15px #0005;
+            }
+
+            .rules-icon {
+                width: 64px;
+                height: 100px;
+                margin-inline: 23px;
+                flex-shrink: 0;
+                object-fit: contain;
+            }
+
+            .rules-description {
+                flex: 1;
+                min-width: 0;
+            }
+
+            .rules-description h2 {
+                font-size: 30px;
+                margin-bottom: 10px;
+            }
+
+            .rules-description p {
+            color: #d0d0d0;
+            font-size: 17px;
+            line-height: 1.5;
+            text-align: justify;
+        }
+
+        .rules-button {
+            color: red;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            border: 2px solid red;
+            border-radius: 30px;
+            padding: 13px 25px;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .rules-button:hover {
+            color: red;
+            border-color: red;
+        }
+
+        .rules-features {
+            min-width: 250px;
+            padding-left: 35px;
+            border-left: 1px solid #555;
+        }
+
+        .rules-features h3 {
+            margin-bottom: 10px;
+            font-size: 17px;
+        }
+
+        .rules-features p {
+            color: #ddd;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        .rules-cards {
+            font-size: 38px;
+            white-space: nowrap;
+        }
+
+
+
+        .home-bottom {
+            margin: 25px;
+        }
+
+
+
+        .catalog-banner {
+            max-width: 1080px;
+            margin-inline: auto;
+            padding: 20px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(20px, 4vw, 52px);
+            overflow: hidden;
+            position: relative;
+            background:
+                radial-gradient(ellipse at 85% 100%, #252a32, transparent 55%),
+                linear-gradient(120deg, #202125, #151619);
+            border: 1px solid #393a40;
+            border-radius: 18px;
+        }
+
+        .catalog-description {
+            position: relative;
+            z-index: 2;
+            max-width: 370px;
+        }
+
+        .catalog-description h2 {
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .catalog-description p {
+            color: #d0d0d0;
+            font-size: 18px;
+            line-height: 1.5;
+            margin-bottom: 23px;
+        }
+
+
+
+        .catalog-preview {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 0;
+            padding: 8px;
+        }
+
+        .preview-card {
+            width: 115px;
+            height: 175px;
+            flex-shrink: 0;
+            margin-left: -5px;
+            object-fit: contain;
+            filter: drop-shadow(0 7px 8px #0009);
+        }
+
+        .preview-card.red {
+            transform: rotate(-12deg);
+        }
+
+        .preview-card.blue {
+            transform: rotate(-4deg);
+        }
+
+        .preview-card.wild {
+            transform: rotate(5deg);
+        }
+
+        .preview-card.yellow {
+            transform: rotate(12deg);
+        }
+
+
+
+    @media(max-width:1100px){.header{height:auto;padding:20px;flex-wrap:wrap;gap:20px}.navigation{flex-wrap:wrap;gap:18px}.hero{padding:35px 25px}.hero-content h1{font-size:70px}.hero-cards{transform:scale(.7);transform-origin:left center}.rules-banner{flex-wrap:wrap}.rules-features{border:0;padding:0}}
+    @media(max-width:760px){.hero{flex-direction:column;gap:20px}.hero-content{width:100%}.hero-cards{width:100%;height:230px;transform:scale(.6);transform-origin:top left}.catalog-banner{flex-direction:column;gap:14px;padding:18px}.preview-card{width:clamp(48px,13vw,90px);height:auto}.navigation{font-size:14px}.rules-cards{display:none}}
+    @media(max-width:400px){.hero-content h1{font-size:54px}.hero-cards{height:180px;transform:scale(.48)}.search{width:100%}}
+    @media (max-width: 760px) {
+    .rules-banner {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 16px;
+        margin-inline: 15px;
+        padding: 18px;
+    }
+    .rules-icon { width: 48px; height: auto; margin: 0; }
+    .rules-description p { text-align: left; }
+    .rules-button, .rules-features { grid-column: 1 / -1; }
+    .rules-button { justify-self: start; white-space: normal; }
+    .rules-features { min-width: 0; }
+}
+
+        .catalog-meme {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid #393a40;
+            border-radius: 14px;
+        }
+
+        .catalog-meme[hidden] {
+            display: none;
+        }
+
+        .home-bottom:has(.catalog-meme:not([hidden])) {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: center;
+            gap: 16px;
+        }
+
+        .home-bottom:has(.catalog-meme:not([hidden])) .catalog-banner {
+            grid-column: 1 / -1;
+            grid-row: 1;
+            width: 100%;
+        }
+
+        @media (min-width: 1200px) {
+            .home-bottom:has(.catalog-meme-left:not([hidden])):has(.catalog-meme-right:not([hidden])) {
+                --catalog-row-height: clamp(205px, 15vw, 230px);
+                grid-template-columns:
+                    calc(var(--catalog-row-height) * 1280 / 720)
+                    minmax(0, 1fr)
+                    calc(var(--catalog-row-height) * 800 / 569);
+                grid-template-rows: var(--catalog-row-height);
+                max-width: 1560px;
+                margin-inline: auto;
+                padding-inline: 25px;
+            }
+
+            .home-bottom:has(.catalog-meme-left:not([hidden])):has(.catalog-meme-right:not([hidden])) .catalog-meme {
+                grid-row: 1;
+                height: 100%;
+                object-fit: contain;
+            }
+
+            .home-bottom:has(.catalog-meme-left:not([hidden])):has(.catalog-meme-right:not([hidden])) .catalog-banner {
+                grid-column: 2;
+                height: 100%;
+                padding: 14px 18px;
+                gap: 16px;
+            }
+
+            .home-bottom:has(.catalog-meme-left:not([hidden])):has(.catalog-meme-right:not([hidden])) .catalog-description h2 {
+                font-size: 26px;
+                line-height: 1.15;
+                margin-bottom: 10px;
+            }
+
+            .home-bottom:has(.catalog-meme-left:not([hidden])):has(.catalog-meme-right:not([hidden])) .catalog-description p {
+                font-size: 16px;
+                margin-bottom: 14px;
+            }
+
+            .home-bottom:has(.catalog-meme-left:not([hidden])):has(.catalog-meme-right:not([hidden])) .catalog-description a {
+                padding: 10px 14px;
+                font-size: 15px;
+                line-height: 1.3;
+            }
+
+            .home-bottom:has(.catalog-meme-left:not([hidden])):has(.catalog-meme-right:not([hidden])) .catalog-preview {
+                flex: 0 0 48%;
+                padding: 0;
+            }
+
+            .home-bottom:has(.catalog-meme-left:not([hidden])):has(.catalog-meme-right:not([hidden])) .preview-card {
+                width: 25%;
+                height: auto;
+            }
+        }
+</style>
+</head>
+
+<body>
+
+    <header class="header">
+
+        <a href="/connection/" class="logo">
+            <span class="logo-uno">UNO</span>
+            <span class="logo-wiki">Wiki</span>
+        </a>
+
+        <nav class="navigation">
+            <a href="/connection/" class="nav-link active">Главная</a>
+            <a href="/connection/cards/index" class="nav-link">Каталог карт</a>
+            <a href="/connection/articles/index" class="nav-link">Правила</a>
+            <a href="/connection/account/index" class="login-link">Войти</a>
+        </nav>
+
+        <form class="search" action="/connection/cards/index" method="get">
+            <span>⌕</span>
+            <input name="q" type="search" maxlength="100" placeholder="Найти карту…" aria-label="Поиск карты">
+            <button type="submit" style="background:none;border:0;color:#ffc400;cursor:pointer" aria-label="Найти">→</button>
+        </form>
+
+    </header>
+
+
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <h1>
+                    <span>UNO</span> Wiki
+                </h1>
+
+                <h2>
+                    Всё об одной из самых популярных
+                    <span>карточных игр!</span>
+                </h2>
+
+                <p>
+                    История, правила, все карты и их особенности —
+                    в одном месте. Узнай больше об UNO!
+                </p>
+
+                <a href="/connection/Facts.html" class="hero-button" id="materials">Интересные факты об UNO →</a>
+
+            </div>
+
+
+            <div class="hero-cards">
+
+                <img class="uno-card red" src="/connection/images/cards/red_5.png" alt="Красная пятёрка">
+
+                <img class="uno-card yellow" src="/connection/images/cards/yellow_reverse.png" alt="Жёлтая карта «Смена направления»">
+
+                <img class="uno-card blue" src="/connection/images/cards/blue_draw2.png" alt="Синяя карта «Возьми две»">
+
+                <img class="uno-card green" src="/connection/images/cards/green_skip.png" alt="Зелёная карта «Пропусти ход»">
+
+                <img class="uno-card wild" src="/connection/images/cards/wild.png" alt="Карта смены цвета">
+
+            </div>
+
+        </section>
+        
+
+        <section class="rules-banner" id="rules">
+
+            <img class="rules-icon" src="/connection/images/cards/card_back.png" alt="Рубашка карты UNO">
+
+            <div class="rules-description">
+                <p> В этой маленькой игре притаилось большое веселье! Перед вами быстрая и увлекательная карточная игра – UNO.  </p>
+                <p> Её правила очень просты и объясняются буквально за минуту: перемешайте колоду, раздайте каждому игроку по 7 карт и постарайтесь избавиться от них быстрее остальных!!</p>
+            </div>
+
+            <a href="/connection/articles/index" class="rules-button">
+                Читать полные правила 
+            </a>
+
+            <div class="rules-features">
+                <h3>Основные особенности:</h3>
+                <p> Простые правила</p>
+                <p> Динамичность и азарт.</p>
+                <p> Гибкость и вариативность.</p>
+            </div>
+
+        </section>
+
+
+        <section class="home-bottom">
+
+            <img class="catalog-meme catalog-meme-left" src="/connection/images/memes/reverse.jpg" width="1280" height="720" alt="Мем с жёлтой картой «Смена направления»" loading="lazy" onerror="this.hidden = true">
+
+            <div class="catalog-banner" id="catalog">
+
+                <div class="catalog-description">
+                    <h2>Каталог карт</h2>
+
+                    <p>
+                        Изучи все карты UNO: их виды,
+                        эффекты и особенности использования.
+                    </p>
+
+                    <a href="/connection/cards/index" class="hero-button">
+                        Перейти к каталогу 
+                    </a>
+                </div>
+
+                <div class="catalog-preview">
+                    <img class="preview-card red" src="/connection/images/cards/red_7.png" alt="Красная семёрка">
+                    <img class="preview-card blue" src="/connection/images/cards/blue_skip.png" alt="Синяя карта «Пропусти ход»">
+                    <img class="preview-card wild" src="/connection/images/cards/wild_draw4.png" alt="Карта «Возьми четыре»">
+                    <img class="preview-card yellow" src="/connection/images/cards/yellow_draw2.png" alt="Жёлтая карта «Возьми две»">
+                </div>
+
+            </div>
+
+
+            <img class="catalog-meme catalog-meme-right" src="/connection/images/memes/cat.jpg" width="800" height="569" alt="Кот и плюшевая игрушка играют в UNO" loading="lazy" onerror="this.hidden = true">
+
+        </section>
+
+
+    </main>
+
+</body>
+</html>
