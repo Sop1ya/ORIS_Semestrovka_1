@@ -1,0 +1,8 @@
+<h1>Аккаунт</h1>
+<section class="panel"><p>Логин: <strong>${User.Login}</strong></p><p>Роль: ${User.Role}</p>
+$if User.Role == Admin
+<p><a href="${Base}/admin/index">Перейти в административную панель</a></p>
+$endif
+<form method="post" action="${Base}/account/logout">
+<input type="hidden" name="csrf" value="${Csrf}"><button>Выйти</button>
+</form></section>

@@ -1,0 +1,26 @@
+<a href="${Base}/admin/index">← Админка</a><h1>Редактор правил</h1>
+<p class="notice" role="status">${Message}</p>
+<form class="panel form rich-form" method="post" action="${Base}/admin/save-article" novalidate data-rich-form data-max-text="${MaxTextLength}">
+<input type="hidden" name="csrf" value="${Csrf}"><input type="hidden" name="kind" value="${Rouls.Category}">
+<label>Заголовок<input name="title" value="${Rouls.Title}" required minlength="3" maxlength="120"></label>
+<div class="editor-toolbar" role="toolbar" aria-label="Форматирование текста">
+<button type="button" data-command="bold" title="Жирный"><b>Ж</b></button>
+<button type="button" data-command="italic" title="Курсив"><i>К</i></button>
+<label>Размер<select data-command="fontSize"><option value="2">Мелкий</option><option value="3" selected>Обычный</option><option value="4">Средний</option><option value="5">Крупный</option><option value="6">Большой</option></select></label>
+<div class="editor-palette" role="group" aria-labelledby="editor-color-label">
+<span id="editor-color-label">Цвет</span>
+<button type="button" class="editor-swatch" data-command="foreColor" value="#ffffff" style="--swatch:#ffffff" title="Белый" aria-label="Белый"></button>
+<button type="button" class="editor-swatch" data-command="foreColor" value="#ff5555" style="--swatch:#ff5555" title="Красный" aria-label="Красный"></button>
+<button type="button" class="editor-swatch" data-command="foreColor" value="#ffc400" style="--swatch:#ffc400" title="Жёлтый" aria-label="Жёлтый"></button>
+<button type="button" class="editor-swatch" data-command="foreColor" value="#64aaff" style="--swatch:#64aaff" title="Синий" aria-label="Синий"></button>
+<button type="button" class="editor-swatch" data-command="foreColor" value="#53d68a" style="--swatch:#53d68a" title="Зелёный" aria-label="Зелёный"></button>
+</div>
+<button type="button" data-command="removeFormat">Сбросить стиль</button>
+</div>
+<label id="editor-label">Текст правил</label>
+<textarea name="content" hidden data-rich-source>${Rouls.Content}</textarea>
+<div class="rich-content rich-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="editor-label" data-rich-editor></div>
+<small>Выделите текст и выберите оформление. Enter — новый абзац, Shift+Enter — новая строка.</small>
+<small>До ${MaxTextLength} символов в тексте.</small>
+<p class="client-errors" role="alert"></p><button>Сохранить правила</button>
+</form>

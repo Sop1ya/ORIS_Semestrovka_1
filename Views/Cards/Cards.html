@@ -1,0 +1,26 @@
+<h1>Каталог <span>карт UNO</span></h1>
+<p class="muted">Выбери карту, чтобы узнать её особенности.</p>
+<div class="catalog-toolbar" id="catalog" data-base="${Base}">
+  <label>Название<input id="cardSearch" type="search" value="${Query}" maxlength="100" placeholder="Найти карту…"></label>
+  <label>Цвет<select id="colorFilter">
+    <option value="">Все цвета</option><option>Красный</option><option>Синий</option>
+    <option>Зелёный</option><option>Жёлтый</option><option>Особая</option>
+  </select></label>
+  <label>Тип<select id="typeFilter">
+    <option value="">Все типы</option><option value="number">Числовые</option><option value="action">Действия</option>
+  </select></label>
+</div>
+<p id="searchStatus" role="status" aria-live="polite"></p>
+<div class="cards-list" id="cardsList">
+  $foreach Cards
+    <a class="card" href="${Base}/cards/details?id=${Id}" data-color="${Color}">
+      <div class="card-visual"><img src="${Base}/${ImagePath}" alt="${Name}" loading="lazy"></div>
+      <h2>${Name}</h2><p>${Color}</p><p>${Description}</p>
+    $if IsAction
+        <span class="card-label">Карта действия</span>
+    $else
+        <span class="card-label">Значение: ${Value}</span>
+    $endif
+      </a>
+  $endfor
+</div>

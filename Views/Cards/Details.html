@@ -1,0 +1,11 @@
+<a href="${Base}/cards/index">← Каталог карт</a>
+<section class="details panel">
+  <img class="detail-image" src="${Base}/${Card.ImagePath}" alt="${Card.Name}">
+  <div><h1>${Card.Name}</h1><p>Цвет: ${Card.Color}</p>
+$if Card.IsAction
+  <p class="badge">Карта действия</p>
+$else
+  <p>Значение: ${Card.Value}</p>
+$endif
+  <p>${Card.Description}</p></div>
+</section>

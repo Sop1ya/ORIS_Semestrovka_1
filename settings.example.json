@@ -1,0 +1,15 @@
+{
+  "Server": {
+    "Port": "8888",
+    "Host": "127.0.0.1",
+    "Path": "connection"
+  },
+  "Pages": {},
+  "Database": {
+    "Host": "127.0.0.1",
+    "Port": "5432",
+    "Name": "uno_wiki",
+    "Username": "postgres",
+    "Password": "password"
+  }
+}

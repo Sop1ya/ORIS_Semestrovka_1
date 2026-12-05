@@ -1,0 +1,34 @@
+<a href="${Base}/admin/index">← Админка</a><h1>Редактор карты</h1>
+<p class="notice" role="status">${Message}</p>
+<form class="panel form" method="post" action="${Base}/admin/save-card" novalidate>
+<input type="hidden" name="csrf" value="${Csrf}"><input type="hidden" name="id" value="${Card.Id}">
+<label>Название<input name="name" value="${Card.Name}" required minlength="2" maxlength="80"></label>
+
+<label>Цвет
+    <select name="color">
+        $foreach Colors
+        $if Selected
+        <option selected value="${Name}">${Name}</option>
+        $else
+        <option value="${Name}">${Name}</option>
+        $endif
+        $endfor
+    </select>
+</label>
+
+<label>Значение<input name="value" type="number" value="${Card.Value}" min="0" max="9" required></label>
+
+<label class="checkbox">
+    $if Card.IsAction
+    <input type="checkbox" name="isAction" value="true" checked>
+    $else
+    <input type="checkbox" name="isAction" value="true">
+    $endif
+    Карта действия
+</label>
+
+<label>Изображение<input name="imagePath" value="${Card.ImagePath}" required maxlength="200"></label>
+<small>Например: images/cards/red_0.png, images/cards/wild.png.</small>
+<label>Описание<textarea name="description" required minlength="3" maxlength="500" data-counter>${Card.Description}</textarea></label>
+<p class="client-errors" role="alert"></p><button>Сохранить карту</button>
+</form>

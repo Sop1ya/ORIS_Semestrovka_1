@@ -1,0 +1,12 @@
+<h1>Регистрация</h1>
+<p class="notice" role="status">${Message}</p>
+<form method="post" action="${Base}/account/register" class="panel form" novalidate>
+  <input type="hidden" name="csrf" value="${Csrf}">
+  <label>Логин<input name="login" value="${Login}" required minlength="3" maxlength="30" data-check="login" autocomplete="username"></label>
+  <small>3–30 латинских букв, цифр или символов _.</small>
+  <label>Пароль<input name="password" type="password" required minlength="8" maxlength="100" autocomplete="new-password"></label>
+  <label>Подтвердите пароль<input name="confirmPassword" type="password" required maxlength="100" autocomplete="new-password" data-match="password"></label>
+  <small>От 8 до 100 символов.</small>
+  <p class="client-errors" role="alert"></p><button>Зарегистрироваться</button>
+</form>
+<p><a href="${Base}/account/login">Уже есть аккаунт</a></p>

@@ -1,0 +1,16 @@
+<h1>Административная панель</h1>
+<p>Управление картами и правилами.</p>
+<section class="panel"><h2>Карты</h2><p><a class="button" href="${Base}/admin/card">Добавить карту</a></p>
+<div class="table-scroll"><table><thead><tr><th>Название</th><th>Цвет</th><th>Действия</th></tr></thead><tbody>
+$foreach Cards
+<tr><td>${Name}</td><td>${Color}</td><td class="actions">
+<a href="${Base}/admin/card?id=${Id}">Изменить</a>
+<form method="post" action="${Base}/admin/delete" data-confirm="Удалить эту карту?">
+<input type="hidden" name="csrf" value="${Csrf}"><input type="hidden" name="kind" value="card"><input type="hidden" name="id" value="${Id}"><button class="danger">Удалить</button>
+</form></td></tr>
+$endfor
+</tbody></table></div></section>
+<section class="panel"><h2>Правила игры</h2>
+<p><a class="button" href="${Base}/admin/article?kind=classic">Редактировать классические правила</a></p>
+<p><a class="button" href="${Base}/admin/article?kind=home">Редактировать домашние правила</a></p>
+</section>

@@ -1,0 +1,9 @@
+<h1>Вход</h1>
+<p class="notice" role="status">${Message}</p>
+<form method="post" action="${Base}/account/login" class="panel form" novalidate>
+  <input type="hidden" name="csrf" value="${Csrf}">
+  <label>Логин<input name="login" value="${Login}" required minlength="3" maxlength="30" data-check="login" autocomplete="username"></label>
+  <label>Пароль<input name="password" type="password" required minlength="8" maxlength="100" autocomplete="current-password"></label>
+  <p class="client-errors" role="alert"></p><button>Войти</button>
+</form>
+<p><a href="${Base}/account/register">Создать аккаунт</a></p>
